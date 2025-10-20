@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de estetica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.2)), url("https://www.infoblancosobrenegro.com/uploads/noticias/2/2024/08/20240819195557_estetica.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: white;
+            min-height: 100vh;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .logo {
+            margin-left: 20px;
+            font-size: 1.5em;
+            letter-spacing: 2px;
+        }
+
+        .navigation-bar {
+            padding-top: 10px;
+        }
+
+        .navigation-bar li {
+            list-style-type: none;
+            display: inline;
+        }
+
+        .navigation-bar a {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+            margin-left: 30px;
+            padding-bottom: 5px;
+        }
+
+        .login {
+            float: right;
+        }
+
+        .login a {
+            background-color: #3498db;
+            padding: 10px 20px;
+            margin-right: 30px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .login a:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .navigation-bar a:hover {
+            border-bottom: 2px solid #3498db;
+        }
+
+        .container {
+            color: black;
+            max-width: 650px;
+            text-align: center;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .container h1 {
+            font-size: 40px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .container p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .container p span {
+            font-style: italic;
+            color: yellow;
+        }
+
+        .container button {
+            font-size: 18px;
+            margin-right: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+            border: none;
+            color: black;
+        }
+
+        .container .button-one {
+            background-color: #3498db;
+        }
+
+        .container .button-two {
+            background-color: #e74c3c;
+        }
+        .dark .container {
+            color: white;
+        }
+
+        .dark .navigation-bar a {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <nav>
+            <div class="logo">
+                <h3>Centro de Estetica "Eclat de Rose"</h3>
+            </div>
+            <div class="navigation-bar">
+                <ul>
+                    <li><a href="#">INICIO</a></li>
+                    <li><a href="#">SERVICIOS</a></li>
+                    <li><a href="#">SOBRE NOSOTROS</a></li>
+                    <li><a href="#">SERVICIOS</a></li>
+                    <li><a href="#">WHATSAPP</a></li>
+					<li><a href="#">GMAIL</a></li>
+                    <li class="login"><a href="#" onclick="openLoginPage()">Login</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <section>
+            <div class="container">
+                <h1>Proba nuestros mejores tratamientos</h1>
+                <p>
+				Centro de Estética no invasiva especializado en el cuidado integral de la mujer.
+
+Un espacio creado para quienes desean resaltar su belleza natural y sentirse mejor con su imagen.
+
+Disponemos de tecnología avanzada y un equipo de profesionales altamente calificados, comprometidos en brindarte los tratamientos más efectivos.
+Nos caracteriza una atención cálida y personalizada, donde la seguridad y el bienestar de cada paciente son nuestra prioridad.
+                </p>
+               
+                
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Iniciar Sesión</h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-2">Accede a tu cuenta</p>
+            </div>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Email o Usuario
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email"
+                        class="w-full px-4 py-3 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                        placeholder="tu@email.com"
+                        required
+                    >
+                </div>
+                
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Contraseña
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password"
+                        class="w-full px-4 py-3 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">Recordarme</span>
+                    </label>
+                    <a href="#" class="text-sm text-blue-600 hover:text-blue-800">¿Olvidaste tu contraseña?</a>
+                </div>
+                
+                <button 
+                    type="submit"
+                    class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-300 text-base font-medium"
+                >
+                    Iniciar Sesión
+                </button>
+                
+                <div class="text-center mt-4">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                        ¿No tienes cuenta? 
+                        <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Regístrate aquí</a>
+                    </p>
+                </div>
+            </form>
+            
+            <button 
+                onclick="closeLoginModal()"
+                class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl"
+            >
+                ✕
+            </button>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto bg-white dark:bg-gray-900 min-h-screen">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 p-8">
+            <!-- CONSULTORÍA -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm">
+                <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">TRATAMIENTO FACIAL</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                    La consultoría digital consiste en ofrecer al cliente la orientación y servicios que propicien el logro de sus objetivos.
+                </p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                    Una consultoría adecuada analiza las metas del cliente, el mercado, el público objetivo y el entorno digital.
+                </p>
+            </div>
+
+            <!-- CONSULTORIA -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm">
+                <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">DEPILACION LASER</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                    En el mundo digital, cualquier promoción que publicite tiene un retorno de inversión (ROI) medible. Le ofrecemos:
+                </p>
+                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                    <li>• Campañas digitales integrales</li>
+                    <li>• Campañas en buscadores con Google Ads</li>
+                </ul>
+            </div>
+        </div>
+		 <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm">
+                <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">BIENESTAR INTEGRAL</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                    En el mundo digital, cualquier promoción que publicite tiene un retorno de inversión (ROI) medible. Le ofrecemos:
+                </p>
+                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                    <li>• Campañas digitales integrales</li>
+                    <li>• Campañas en buscadores con Google Ads</li>
+    </div>
+
+    <script>
+        // Dark mode functionality
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Login modal functionality
+        function openLoginPage() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        // Handle form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Aquí puedes agregar la lógica de autenticación
+            console.log('Email:', email);
+            console.log('Password:', password);
+            
+            // Ejemplo de redirección después del login exitoso
+            // window.location.href = 'dashboard.html';
+            
+            // Por ahora solo mostramos un mensaje
+            alert('Funcionalidad de login pendiente de implementar');
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLoginModal();
+            }
+        });
+    </script>
+</body>
+</html>
